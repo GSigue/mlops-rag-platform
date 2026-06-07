@@ -1,0 +1,30 @@
+# --- core service ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+
+# --- LangGraph / LangChain ---
+langgraph==0.2.62
+langchain==0.3.14
+langchain-core==0.3.29
+langchain-openai==0.2.14
+langchain-community==0.3.14
+langchain-text-splitters==0.3.5
+langchain-chroma==0.1.4
+
+# --- vector store + embeddings ---
+chromadb==0.5.23
+openai==1.59.6
+
+# --- reranker (optional at runtime; degrades gracefully) ---
+sentence-transformers==3.3.1
+
+# --- ingestion (PDF) ---
+pypdf==5.1.0
+
+# NOTE: optional/stubbed in slim build — installed only when flags are on:
+#   llama-parse      (ENABLE_LLAMAPARSE)  -> better table parsing
+#   mem0ai           (ENABLE_MEM0)        -> conversational memory
+#   groq             (ENABLE_LLAMA_GUARD) -> input safety filter
+#   langfuse         (ENABLE_LANGFUSE)    -> Step 4 eval/observability
+#   langchain-experimental (SemanticChunker) -> add if you want semantic chunking

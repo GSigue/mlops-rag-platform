@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # Core suite runs on a light install (health/validation/key-guard).
+      # Agent-dependent tests auto-skip without the heavy stack.
+      - name: Install core test deps
+        run: pip install fastapi==0.115.6 "uvicorn[standard]==0.34.0" pydantic==2.10.4 httpx pytest
+      - name: Run tests
+        run: pytest -q
+
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t mlops-rag-platform:${{ github.sha }} .
+
+  # Step 2 placeholder — wire up once Azure target exists:
+  # deploy:
+  #   runs-on: ubuntu-latest
+  #   needs: build
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - name: Deploy to Azure Container Apps
+  #       run: echo "az containerapp update ..."

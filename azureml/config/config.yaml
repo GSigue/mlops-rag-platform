@@ -1,0 +1,24 @@
+config_version: "1.0.0"
+
+model:
+  name: iris-rf-classifier
+  algorithm: RandomForestClassifier
+  hyperparameters:
+    n_estimators: 200
+    max_depth: 5
+    random_state: 42
+
+training:
+  dataset: iris
+  test_size: 0.2
+  eval_metrics: [accuracy, f1_macro]
+
+serving:
+  endpoint_type: managed_online
+  instance_type: Standard_DS2_v2
+  instance_count: 1
+  auth_mode: key
+
+monitoring:
+  app_insights: enabled
+  custom_metrics: [latency_ms, n_samples, prediction_distribution]
